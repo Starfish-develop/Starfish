@@ -331,8 +331,8 @@ class SpectrumModel:
         flux = rescale(flux, scale)
         X = rescale(X, scale)
 
-        L, flag = cho_factor(weights_cov, overwrite_a=True)
-        cov = X.T @ cho_solve((L, flag), X)
+        
+        cov = X.T @ weights_cov @ X
 
         # Trivial covariance
         np.fill_diagonal(cov, cov.diagonal() + self.data.sigma**2)
